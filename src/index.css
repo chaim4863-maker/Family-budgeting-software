@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  transition: none !important;
+}
+
+html.is-printing,
+html.is-printing body,
+html.is-printing #root {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+@media screen {
+  body {
+    background: transparent !important;
+  }
+}
+
+@layer utilities {
+  .shadow-3xl {
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+  }
+
+  .border-b-3 {
+    border-bottom-width: 3px;
+  }
+}
+
+@layer components {
+  .hover-lift {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .smooth-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
+
+@media print {
+  @page {
+    margin: 1cm;
+    size: A4;
+  }
+
+  body {
+    direction: rtl;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    background: white !important;
+  }
+
+  .min-h-screen.bg-gradient-to-br {
+    display: none !important;
+  }
+
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #333;
+  }
+
+  table {
+    page-break-inside: avoid;
+    width: 100%;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  button {
+    display: none !important;
+  }
+
+  svg.lucide {
+    display: none !important;
+  }
+
+  input[type="number"], input[type="text"] {
+    border: none;
+    background: transparent;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    display: none;
+  }
+
+  textarea {
+    border: 1px solid #d1d5db;
+    background: white;
+  }
+}
